@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block content %}
+<h3>Order List</h3>
+<a href="{% url 'order_form' %}" class="btn btn-primary mb-2">Add New Order</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Optician</th>
+            <th>Order From</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr>
+            <td>{{ order.optician.name }}</td>
+            <td>{{ order.order_from }}</td>
+            <td>{{ order.description }}</td>
+            <td>{{ order.order_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        /* Dashboard Container */
+        .dashboard-container {
+            max-width: 900px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .dashboard-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* Grid for menu cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        /* Each card */
+        .dashboard-card {
+            display: block;
+            text-decoration: none;
+            background: #ffffff;
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            color: #333;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            background: #f8f9fa;
+        }
+
+        /* Colors for different modules */
+        .patients { border-left: 6px solid #0d6efd; }
+        .doctors { border-left: 6px solid #198754; }
+        .employees { border-left: 6px solid #6f42c1; }
+        .opticians { border-left: 6px solid #fd7e14; }
+        .orders { border-left: 6px solid #20c997; }
+        .billing { border-left: 6px solid #dc3545; }
+    </style>
+</head>
+<body>
+    {% extends 'base.html' %}
+    {% block content %}
+
+    <div class="dashboard-container">
+        <h2 class="dashboard-title">👁️ EyeCare Management Dashboard</h2>
+
+        <div class="dashboard-grid">
+            <a href="{% url 'patient_list' %}" class="dashboard-card patients">Manage Patients</a>
+            <a href="{% url 'doctor_list' %}" class="dashboard-card doctors">Manage Doctors</a>
+            <a href="{% url 'employee_list' %}" class="dashboard-card employees">Manage Employees</a>
+            <a href="{% url 'optician_list' %}" class="dashboard-card opticians">Manage Opticians</a>
+            <a href="{% url 'order_list' %}" class="dashboard-card orders">Manage Orders</a>
+            <a href="{% url 'bill_list' %}" class="dashboard-card billing">Manage Billing</a>
+        </div>
+    </div>
+
+    {% endblock %}
+</body>
+</html>

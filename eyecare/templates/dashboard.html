@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div class="stats">
+    <p><strong>Patients:</strong> {{ total_patients }}</p>
+    <p><strong>Doctors:</strong> {{ total_doctors }}</p>
+    <p><strong>Employees:</strong> {{ total_employees }}</p>
+    <p><strong>Opticians:</strong> {{ total_opticians }}</p>
+    <p><strong>Orders:</strong> {{ total_orders }}</p>
+    <p><strong>Bills:</strong> {{ total_bills }}</p>
+</div>
+
+<hr>
+
+<h3>Recent Patients</h3>
+<ul>
+    {% for p in recent_patients %}
+        <li>{{ p.name }} - {{ p.phone }}</li>
+    {% empty %}
+        <li>No patients yet.</li>
+    {% endfor %}
+</ul>
+
+<h3>Recent Orders</h3>
+<ul>
+    {% for o in recent_orders %}
+        <li>{{ o.order_from }} - {{ o.description|truncatewords:5 }}</li>
+    {% empty %}
+        <li>No orders yet.</li>
+    {% endfor %}
+</ul>
+
+<h3>Recent Bills</h3>
+<ul>
+    {% for b in recent_bills %}
+        <li>{{ b.patient.name }} - ₹{{ b.total_amount }}</li>
+    {% empty %}
+        <li>No bills yet.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
+
+</body>
+</html>

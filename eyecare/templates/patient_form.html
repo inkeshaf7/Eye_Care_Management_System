@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Patient</title>
+    <style>
+        /* =====================
+           Universal Form Styling
+           ===================== */
+
+        /* Form Container */
+        .form-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #ffffff;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* Form Title */
+        .form-title {
+            text-align: center;
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Table Styling */
+        .styled-table {
+            width: 100%;
+        }
+
+        .styled-table td {
+            padding: 10px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Inputs & Dropdowns */
+        .styled-table input, 
+        .styled-table select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        /* Textareas (Address, Medical history, Diagnosis notes) */
+        .styled-table textarea {
+            width: 100%;
+            height: 80px;   /* smaller height */
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px;
+            resize: vertical; /* allow user to expand if needed */
+            transition: border 0.3s;
+        }
+
+        .styled-table input:focus,
+        .styled-table select:focus,
+        .styled-table textarea:focus {
+            border-color: #0d6efd; /* Bootstrap Blue */
+        }
+
+        /* Button */
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-save:hover {
+            background: #084298;
+        }
+    </style>
+</head>
+<body>
+    {% extends 'base.html' %}
+    {% block content %}
+    <h3 class="form-title">Add / Edit Patient</h3>
+
+    <div class="form-container">
+        <form method="post">
+            {% csrf_token %}
+            <table class="styled-table">
+                {{ form.as_table }}
+            </table>
+            
+            <div class="btn-container">
+                <button type="submit" class="btn-save">💾 Save</button>
+            </div>
+        </form>
+    </div>
+    {% endblock %}
+</body>
+</html>
+
+</body>
+</html>

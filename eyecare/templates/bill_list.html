@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'base.html' %}
+{% block content %}
+<h3>Bill List</h3>
+<a href="{% url 'bill_form' %}" class="btn btn-primary mb-2">Add New Bill</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Total Amount</th>
+            <th>Created By</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bill in bills %}
+        <tr>
+            <td>{{ bill.patient.name }}</td>
+            <td>₹{{ bill.total_amount }}</td>
+            <td>{{ bill.created_by.name }}</td>
+            <td>{{ bill.date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+</body>
+</html>
